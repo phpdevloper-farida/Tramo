@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 40" fill="none">
+  <!-- Pine Labs Icon -->
+  <path d="M12 8L24 16L18 20L8 13.5L12 8Z" fill="#00A859" />
+  <path d="M8 15.5L18 22L12 26L4 20.5L8 15.5Z" fill="#00A859" />
+  <path d="M4 22.5L12 28L8 31L2 27L4 22.5Z" fill="#00A859" />
+  <!-- Text: Pine Labs -->
+  <text x="34" y="27" font-family="'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="600" fill="#222222" letter-spacing="-0.02em">Pine Labs</text>
+</svg>

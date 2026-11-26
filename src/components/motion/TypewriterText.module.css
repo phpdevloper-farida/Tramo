@@ -1,0 +1,61 @@
+.typewriterWrapper {
+  display: inline;
+  position: relative;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  text-shadow: none !important;
+}
+
+.typewriterText {
+  background: linear-gradient(120deg, #ff8a8a 0%, #ff5e72 38%, #ffa07a 78%, #ffcaa6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: #ff6b7e;
+  font-weight: inherit;
+  display: inline;
+  letter-spacing: inherit;
+  text-decoration: none;
+  text-shadow: none !important;
+}
+
+.blinkingCursor {
+  display: inline-block;
+  color: #ff7588;
+  font-weight: 200;
+  margin-left: 2px;
+  opacity: 1;
+  animation: blinkCursor 1s infinite steps(2, start);
+  user-select: none;
+  vertical-align: baseline;
+  transform: translateY(-0.05em);
+  text-shadow: none !important;
+}
+
+@keyframes blinkCursor {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Screen size adaptive styling */
+@media (max-width: 768px) {
+  .typewriterWrapper {
+    display: inline;
+  }
+  .blinkingCursor {
+    margin-left: 1px;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .blinkingCursor {
+    animation: none;
+    opacity: 1;
+  }
+}

@@ -1,0 +1,150 @@
+/* ==========================================================================
+   NAVRATRI EXPERIENCE — TEMPORARY PROMOTIONAL OVERLAY STYLES
+   Self-contained, isolated CSS module. Zero impact on existing Tramo styles.
+   ========================================================================== */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: rgba(9, 13, 22, 0.82);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modalWrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: min(88vw, 560px);
+  transform: scale(0.94) translateY(10px);
+  opacity: 0;
+  animation: scaleIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
+  margin: auto;
+}
+
+@keyframes scaleIn {
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: min(78vh, 560px);
+  max-width: min(78vh, 560px);
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #ffffff;
+  box-shadow:
+    0 25px 60px -15px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 0 45px -10px rgba(220, 38, 38, 0.28);
+}
+
+.poster {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* Close Control — Minimalist, high contrast, accessible */
+.closeButton {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 50;
+  width: 36px;
+  height: 36px;
+  pointer-events: auto;
+  border-radius: 50%;
+  background: rgba(9, 13, 22, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transition: all 0.2s ease;
+  outline: none;
+  padding: 0;
+}
+
+.closeButton:hover {
+  background: rgba(220, 38, 38, 0.9);
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: scale(1.08);
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.4);
+}
+
+.closeButton:active {
+  transform: scale(0.95);
+}
+
+.closeButton:focus-visible {
+  ring: 2px solid #ffffff;
+  outline: 2px solid var(--brand-red, #dc2626);
+  outline-offset: 2px;
+}
+
+/* Mobile & Tablet Optimizations */
+@media (max-width: 640px) {
+  .backdrop {
+    padding: 12px;
+  }
+
+  .modalWrapper {
+    max-width: 94vw;
+  }
+
+  .card {
+    border-radius: 14px;
+    max-height: min(72vh, 420px);
+    max-width: min(72vh, 420px);
+  }
+
+  .closeButton {
+    top: 6px;
+    right: 8px;
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* Very Small Height Viewports (e.g. landscape phones or compact screens) */
+@media (max-height: 600px) {
+  .card {
+    max-height: 62vh;
+    max-width: 62vh;
+  }
+}

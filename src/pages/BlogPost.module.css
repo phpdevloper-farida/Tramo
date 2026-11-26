@@ -1,0 +1,538 @@
+/* =========================================================================
+   INDIVIDUAL BLOG ARTICLE MODULAR CSS
+   Clean Enterprise Design with Real Images & Solid Colors
+   Full Screen Responsiveness (320px to 4K)
+   ========================================================================= */
+
+.pageWrapper {
+  min-height: 100vh;
+  background-color: #ffffff;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* =========================================================================
+   1. BREADCRUMB & ARTICLE HEADER
+   ========================================================================= */
+.articleHeaderSection {
+  padding: clamp(6rem, 8vw, 8.5rem) 0 clamp(2rem, 3.5vw, 2.5rem);
+  background-color: #fbfcfd;
+  border-bottom: 1px solid var(--border-hairline);
+  width: 100%;
+}
+
+.breadcrumbNav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.breadcrumbLink {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.breadcrumbLink:hover {
+  color: var(--brand-red);
+}
+
+.breadcrumbChevron {
+  width: 12px;
+  height: 12px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.breadcrumbActive {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.headerBadgeRow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.categoryBadge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid var(--border-medium);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brand-red);
+}
+
+.headerDot {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.readTimeText {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.articleHeadline {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 4.2vw, 3rem);
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.15rem;
+  word-break: break-word;
+}
+
+.articleExcerptLead {
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.4vw, 1.18rem);
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin-bottom: 1.75rem;
+}
+
+.authorBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-medium);
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.authorInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.authorAvatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #090d16;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  border: 1px solid var(--brand-red);
+  flex-shrink: 0;
+}
+
+.authorName {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.15rem;
+}
+
+.publishDate {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.shareBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid var(--border-medium);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.shareBtn:hover {
+  background: #090d16;
+  color: #ffffff;
+  border-color: #090d16;
+}
+
+/* =========================================================================
+   2. HERO REAL IMAGE BANNER
+   ========================================================================= */
+.visualBannerSection {
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0 1.5rem;
+}
+
+.heroImageContainer {
+  border-radius: 16px;
+  height: clamp(200px, 38vw, 360px);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--border-medium);
+  background: #0f172a;
+  width: 100%;
+}
+
+.heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* =========================================================================
+   3. ARTICLE CONTENT & BODY
+   ========================================================================= */
+.contentSection {
+  padding: clamp(2rem, 4vw, 3rem) 0 clamp(3rem, 5vw, 4.5rem);
+}
+
+/* Key Takeaways Box */
+.keyTakeawaysBox {
+  background: #f8fafc;
+  border: 1px solid var(--border-medium);
+  border-left: 4px solid var(--brand-red);
+  border-radius: 12px;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  margin-bottom: 2.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.takeawaysHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
+}
+
+.takeawaysTitle {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.takeawaysList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.takeawayItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+/* Article Body Typography */
+.articleBody {
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.8;
+  width: 100%;
+}
+
+.bodyH2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2.6vw, 1.65rem);
+  font-weight: 800;
+  color: var(--text-main);
+  margin-top: 2.25rem;
+  margin-bottom: 0.85rem;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.bodyParagraph {
+  font-size: clamp(0.95rem, 1.2vw, 1.02rem);
+  color: #334155;
+  margin-bottom: 1.35rem;
+  line-height: 1.8;
+}
+
+.bodyList {
+  margin: 1.15rem 0 1.5rem;
+  padding-left: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  color: #334155;
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+.bodyList li {
+  padding-left: 0.25rem;
+}
+
+/* Tags Container */
+.tagsContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border-hairline);
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.tagsLabel {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.tagsList {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.tagPill {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  background: #f1f5f9;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-hairline);
+}
+
+/* Back to Blogs Bar */
+.backToBlogsBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border-medium);
+  margin-top: 1.5rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.bottomShareBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--brand-red);
+  cursor: pointer;
+  padding: 0;
+}
+
+/* =========================================================================
+   4. CONTINUE EXPLORING (RELATED ARTICLES)
+   ========================================================================= */
+.relatedSection {
+  padding: clamp(3rem, 5vw, 4rem) 0;
+  background-color: #f8fafc;
+  border-top: 1px solid var(--border-hairline);
+  width: 100%;
+}
+
+.relatedHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.75rem;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.relatedTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.relatedSub {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 1.8vw, 1.5rem);
+  width: 100%;
+}
+
+.relatedCard {
+  background: #ffffff;
+  border: 1px solid var(--border-medium);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.22s ease;
+  width: 100%;
+}
+
+.relatedCard:hover {
+  transform: translateY(-3px);
+  border-color: var(--brand-red);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.relatedVisualLink {
+  text-decoration: none;
+  display: block;
+}
+
+.relatedImageContainer {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 120px;
+  position: relative;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.relatedImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.relatedCard:hover .relatedImg {
+  transform: scale(1.04);
+}
+
+.relatedCatBadge {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: #090d16;
+  color: #ffffff;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.relatedCardBody {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.relatedDate {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.relatedTitleLink {
+  text-decoration: none;
+  color: inherit;
+  margin-bottom: 0.85rem;
+  flex-grow: 1;
+}
+
+.relatedCardTitle {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-main);
+  transition: color 0.15s ease;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.relatedTitleLink:hover .relatedCardTitle {
+  color: var(--brand-red);
+}
+
+.relatedReadLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--brand-red);
+  text-decoration: none;
+}
+
+/* =========================================================================
+   5. RESPONSIVE BREAKPOINTS (ALL SCREEN SIZES)
+   ========================================================================= */
+@media (max-width: 900px) {
+  .relatedGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .relatedGrid {
+    grid-template-columns: 1fr;
+  }
+  .authorBar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+  .shareBtn {
+    width: 100%;
+    justify-content: center;
+  }
+  .backToBlogsBar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+  }
+  .backToBlogsBar a, .backToBlogsBar button {
+    width: 100%;
+    justify-content: center;
+  }
+}

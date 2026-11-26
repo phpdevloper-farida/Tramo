@@ -1,0 +1,486 @@
+.pageWrapper {
+  min-height: 100vh;
+  background-color: transparent;
+  overflow-x: hidden;
+}
+
+/* =========================================================================
+   1. EDITORIAL HEADER & SHOWCASE SECTION
+   ========================================================================= */
+.interactiveShowcaseSection {
+  padding: calc(72px + clamp(2.5rem, 4vw, 4rem)) 0 3.5rem;
+  background: 
+    radial-gradient(ellipse 70% 50% at 50% -10%, rgba(220, 38, 38, 0.045) 0%, transparent 65%),
+    radial-gradient(var(--grid-dot) 1px, transparent 1px),
+    linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  background-size: 100% 100%, 28px 28px, 100% 100%;
+  border-bottom: 1px solid var(--border-hairline);
+  position: relative;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .heroGrid {
+    grid-template-columns: 1.15fr 0.95fr;
+    gap: 3.5rem;
+  }
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.heroEyebrow {
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brand-red);
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--brand-red-subtle);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--brand-red-border);
+}
+
+.sectionHeading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.sectionDesc {
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.2vw, 1.12rem);
+  color: var(--text-secondary);
+  line-height: 1.65;
+  max-width: 600px;
+  margin-bottom: 1.75rem;
+}
+
+.heroActions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.heroImageCol {
+  position: relative;
+}
+
+.heroImageWrapper {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-monolith);
+  border: 1px solid var(--border-hairline);
+}
+
+.heroImg {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+.heroImageBadge {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  box-shadow: var(--shadow-md);
+}
+
+/* =========================================================================
+   2. ASYMMETRICAL GRADIENT CARDS GRID (Curved Leaf Borders & Dual Red Gradients)
+   ========================================================================= */
+.gradientCardsSection {
+  padding: clamp(3.5rem, 5.5vw, 5.5rem) 0;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.gradientGridHeader {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.gradientCardsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 2.5vw, 2.25rem);
+}
+
+@media (min-width: 640px) {
+  .gradientCardsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .gradientCardsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Individual Gradient Leaf Card */
+.gradientCard {
+  border-radius: 48px 12px 12px 12px;
+  padding: clamp(2.25rem, 3vw, 2.85rem) clamp(1.75rem, 2.5vw, 2.25rem);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 16px 36px -8px rgba(10, 10, 10, 0.16), 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+}
+
+.gradientCard:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 24px 48px -10px rgba(0, 0, 0, 0.28), 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.gradientCard:active {
+  transform: translateY(-2px) scale(0.99);
+}
+
+/* Bright Crimson Red Gradient (Variant A) */
+.cardGradientBright {
+  background: linear-gradient(145deg, #ef233c 0%, #d90429 55%, #ba0322 100%);
+}
+
+/* Deep Burgundy / Wine Red Gradient (Variant B) */
+.cardGradientDark {
+  background: linear-gradient(145deg, #780016 0%, #4a000d 65%, #2b0007 100%);
+}
+
+.gradientCardIconWrapper {
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.gradientCardTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.6vw, 1.45rem);
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.85rem;
+  line-height: 1.25;
+}
+
+.gradientCardDesc {
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.94);
+  margin: 0;
+}
+
+/* =========================================================================
+   3. DEVELOPER API SANDBOX SECTION (WHITE BACKGROUND)
+   ========================================================================= */
+.apiSandboxSection {
+  padding: clamp(4rem, 6vw, 6rem) 0;
+  background-color: #ffffff;
+  color: var(--text-main);
+  position: relative;
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.sandboxHeaderBox {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2.25rem;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.sandboxHeaderLeft {
+  max-width: 680px;
+}
+
+.sandboxEyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--brand-red);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.sandboxTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.2;
+  margin-bottom: 0.65rem;
+}
+
+.sandboxDesc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.sandboxHeaderRight {
+  flex-shrink: 0;
+}
+
+.solutionSelectorBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.45rem 1rem;
+  border-radius: 100px;
+  background: #f8fafc;
+  border: 1px solid var(--border-medium);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-main);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.activeDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* Terminal Window */
+.sandboxTerminalWindow {
+  background: #090d16;
+  border: 1px solid #1e293b;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+.terminalTitlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem;
+  background: #0d1322;
+  border-bottom: 1px solid #1e293b;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.terminalNavTabs {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.termTabBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.termTabBtn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.termTabBtnActive {
+  color: #ffffff !important;
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+.terminalActions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.endpointPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  background: #05080e;
+  border: 1px solid #1e293b;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.httpBadge {
+  font-weight: 800;
+  color: #38bdf8;
+}
+
+.endpointPath {
+  color: #cbd5e1;
+}
+
+.copyTerminalBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.copyTerminalBtn:hover {
+  background: #334155;
+  color: #ffffff;
+}
+
+/* Terminal Content Body */
+.terminalContentBody {
+  padding: 1.5rem 1.75rem;
+  background: #05080e;
+  overflow-x: auto;
+  min-height: 180px;
+}
+
+.terminalPreCode {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: #93c5fd;
+}
+
+/* Terminal Footer Info */
+.terminalFooterInfo {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0.85rem 1.5rem;
+  background: #0d1322;
+  border-top: 1px solid #1e293b;
+  flex-wrap: wrap;
+}
+
+.footerSpec {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #94a3b8;
+}
+
+/* =========================================================================
+   3. BOTTOM CTA SECTION
+   ========================================================================= */
+.bottomCtaSection {
+  padding: clamp(4rem, 7vw, 6.5rem) 0;
+  background-color: #ffffff;
+  text-align: center;
+}
+
+.bottomCtaBox {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.bottomCtaTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.bottomCtaDesc {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.ctaButtonGroup {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* =========================================================================
+   4. RESPONSIVE MEDIA QUERIES
+   ========================================================================= */
+@media (max-width: 768px) {
+  .terminalTitlebar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .terminalActions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .endpointPath {
+    max-width: 170px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .terminalFooterInfo {
+    gap: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
