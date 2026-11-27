@@ -1,11 +1,8 @@
 import React from 'react';
-import { createPortal } from 'react-dom';
-import { Headset } from 'lucide-react';
 import styles from './TopContactStrip.module.css';
 
 export default function TopContactStrip() {
   return (
-    <>
     <div className={styles.strip}>
       <div className={styles.container}>
         <div className={styles.contactGroup}>
@@ -23,25 +20,15 @@ export default function TopContactStrip() {
           </a>
           <span className={styles.divider} aria-hidden="true">|</span>
           <a href="tel:01204315451" className={styles.item}>
-            <Headset aria-hidden="true" className={styles.icon} />
+            <img 
+              src="/assets/logos/Symbol.png" 
+              alt="Helpline" 
+              className={styles.icon} 
+            />
             <span>Helpline : 0120-4315451, 0120-4315450</span>
           </a>
         </div>
       </div>
     </div>
-    {createPortal(
-      <>
-        <div className={styles.isoOverlay} aria-hidden="true" />
-        <div className={styles.isoFloatingBadge} aria-label="ISO certification mark">
-          <img
-            src="/assets/logos/iso-mark.png"
-            alt="ISO certification mark"
-            className={styles.isoBadgeImage}
-          />
-        </div>
-      </>,
-      document.body
-    )}
-    </>
   );
 }

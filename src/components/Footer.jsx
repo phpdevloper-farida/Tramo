@@ -8,7 +8,7 @@ import StaggerContainer from './motion/StaggerContainer';
 import StaggerItem from './motion/StaggerItem';
 import styles from './Footer.module.css';
 
-export default function Footer({ theme = 'dark' }) {
+export default function Footer({ theme = 'light' }) {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const popupTimeoutRef = useRef(null);
   const isDark = theme === 'dark';
