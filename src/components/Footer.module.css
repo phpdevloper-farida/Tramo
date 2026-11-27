@@ -99,7 +99,7 @@
 
 .brandDesc {
   font-size: 0.82rem;
-  color: var(--text-secondary);
+  color: #ffffff;
   line-height: 1.6;
   max-width: 340px;
 }
@@ -110,7 +110,7 @@
   gap: 0.5rem;
   margin-top: 0.5rem;
   font-size: 0.8rem;
-  color: var(--text-secondary);
+  color: #ffffff;
 }
 
 .contactItem {
@@ -458,22 +458,22 @@
 
 /* Dark Theme Support */
 .footerDark {
-  background-color: #0b1120;
+  background-color: #000000;
   border-top-color: rgba(255, 255, 255, 0.1);
   color: #94a3b8;
 }
 
 .footerDark .ctaBar {
-  background: #111827;
-  border-color: rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border-color: var(--border-hairline);
 }
 
 .footerDark .ctaTitle {
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .footerDark .ctaDesc {
-  color: #94a3b8;
+  color: var(--text-secondary);
 }
 
 .footerDark .colHeader {

@@ -15,6 +15,8 @@
   width: 100%;
   padding: 0 clamp(1.25rem, 4.5vw, 4rem);
   display: flex;
+  position: fixed;
+  overflow: visible;
   align-items: center;
   justify-content: flex-end;
 }
@@ -51,6 +53,181 @@
   image-rendering: -webkit-optimize-contrast;
 }
 
+.isoOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(5, 8, 15, 0.48);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  pointer-events: none;
+  animation: isoOverlayFade 5.4s ease both;
+}
+
+.isoFloatingBadge {
+  position: fixed;
+  z-index: 10001;
+  right: 24px;
+  bottom: 42px;
+  width: 100px;
+  height: 98px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border-radius: 50%;
+  background: #fff;
+  padding: 3px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+  transform-origin: center;
+  animation: isoBadgeEntrance 5.4s cubic-bezier(0.22, 0.75, 0.25, 1) both;
+}
+
+.isoBadgeImage {
+  width: 94px;
+  height: 92px;
+  flex: 0 0 auto;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  position: relative;
+  z-index: 1;
+  animation: isoBadgeImageSize 5.4s ease both;
+}
+
+.isoFloatingBadge::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  z-index: 0;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.25);
+  animation: isoImpactRing 5.4s ease-out both;
+}
+
+@keyframes isoBadgeEntrance {
+  0% {
+    opacity: 0;
+    width: 220px;
+    height: 216px;
+    padding: 16px;
+    gap: 0;
+    border-radius: 50%;
+    right: calc(50vw - 110px);
+    bottom: calc(100vh + 24px);
+    transform: scale(0.55) rotate(8deg);
+  }
+  8% {
+    opacity: 1;
+    right: calc(50vw - 110px);
+    bottom: calc(75vh - 35px);
+    transform: scale(0.72) rotate(4deg);
+  }
+  16% {
+    opacity: 1;
+    right: calc(50vw - 110px);
+    bottom: calc(50vh - 108px);
+    transform: scale(1.1, 0.76) rotate(-2deg);
+  }
+  20% {
+    opacity: 1;
+    right: calc(50vw - 110px);
+    bottom: calc(50vh - 132px);
+    transform: scale(0.92, 1.08) rotate(2deg);
+  }
+  24% {
+    opacity: 1;
+    right: calc(50vw - 110px);
+    bottom: calc(50vh - 108px);
+    transform: scale(1.03, 0.98) rotate(-1deg);
+  }
+  27% {
+    opacity: 1;
+    width: 220px;
+    height: 216px;
+    padding: 16px;
+    gap: 0;
+    border-radius: 50%;
+    right: calc(50vw - 110px);
+    bottom: calc(50vh - 108px);
+    transform: scale(1) rotate(0);
+  }
+  34% {
+    opacity: 1;
+    width: 220px;
+    height: 216px;
+    padding: 16px;
+    gap: 0;
+    border-radius: 50%;
+    right: calc(50vw - 110px);
+    bottom: calc(50vh - 108px);
+    transform: scale(1);
+  }
+  68% { opacity: 0; }
+  78% {
+    opacity: 0;
+    width: 100px;
+    height: 98px;
+    padding: 3px;
+    gap: 0;
+    border-radius: 50%;
+    right: calc(50vw - 50px);
+    bottom: calc(50vh - 49px);
+    transform: scale(1);
+  }
+  89% {
+    opacity: 0;
+    right: calc(25vw - 13px);
+    bottom: calc(25vh - 3.5px);
+    transform: scale(1);
+  }
+  95% {
+    opacity: 0;
+    right: 24px;
+    bottom: 42px;
+  }
+  97% { opacity: 0; }
+  100% {
+    opacity: 1;
+    width: 100px;
+    height: 98px;
+    padding: 3px;
+    gap: 0;
+    border-radius: 50%;
+    right: 24px;
+    bottom: 42px;
+    transform: scale(1);
+  }
+}
+
+@keyframes isoBadgeImageSize {
+  0% { width: 90px; height: 88px; }
+  24%, 34% { width: 188px; height: 184px; }
+  78%, 100% { width: 94px; height: 92px; }
+}
+
+@keyframes isoImpactRing {
+  0%, 13% { opacity: 0; transform: scale(0.25); }
+  16% { opacity: 0.9; transform: scale(0.45); }
+  23% { opacity: 0.35; transform: scale(1.25); }
+  31%, 100% { opacity: 0; transform: scale(1.7); }
+}
+
+@keyframes isoOverlayFade {
+  0%, 8% { opacity: 0; }
+  24%, 58% { opacity: 0.48; }
+  80% { opacity: 0.2; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .isoOverlay { display: none; }
+  .isoFloatingBadge { animation: none; }
+  .isoBadgeImage { animation: none; }
+  .isoFloatingBadge::before { animation: none; }
+}
+
 .divider {
   color: rgba(255, 255, 255, 0.45);
   user-select: none;
@@ -76,4 +253,10 @@
     width: 14px;
     height: 14px;
   }
+
+}
+
+@media (max-width: 500px) {
+  .isoAnnouncementCopy h2 { font-size: 19px; }
+  .isoAnnouncementCopy p { font-size: 13px; }
 }
