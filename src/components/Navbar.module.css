@@ -364,6 +364,10 @@
   color: #ffffff !important;
 }
 
+.mobileProBtn {
+  padding-inline: 0.8rem;
+}
+
 /* =========================================================================
    7. MOBILE & TABLET HAMBURGER TOGGLE (< 1024px)
    ========================================================================= */
@@ -371,6 +375,29 @@
   display: flex;
   align-items: center;
   gap: 0.65rem;
+}
+
+@media (max-width: 640px) {
+  .mobileControls {
+    gap: 0.35rem;
+  }
+
+  .mobileProBtn {
+    height: 36px;
+    padding-inline: 0.55rem;
+    font-size: 0.72rem;
+  }
+
+  .mobileControls .tabletPartnerBtn:not(.mobileProBtn) {
+    height: 36px;
+    padding-inline: 0.55rem;
+    font-size: 0.72rem;
+  }
+
+  .mobileToggle {
+    width: 36px;
+    height: 36px;
+  }
 }
 
 @media (min-width: 1024px) {

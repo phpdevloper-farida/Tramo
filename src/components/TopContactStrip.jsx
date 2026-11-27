@@ -33,6 +33,7 @@ export default function TopContactStrip() {
       <>
         <div className={styles.isoOverlay} aria-hidden="true" />
         <div className={styles.isoFloatingBadge} aria-label="ISO certification mark">
+          <span className={styles.isoLandingBurst} aria-hidden="true" />
           <img
             src="/assets/logos/iso-mark.png"
             alt="ISO certification mark"

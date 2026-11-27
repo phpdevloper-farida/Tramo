@@ -122,6 +122,16 @@ export default function Navbar() {
             {/* 4. MOBILE & TABLET CONTROLS (< 1024px) */}
             <div className={styles.mobileControls}>
               <a
+                href="https://partner.tramo.pro/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${styles.tabletPartnerBtn} ${styles.mobileProBtn}`}
+                title="Admin & Channel Partner Portal"
+              >
+                <span>Tramo Pro</span>
+              </a>
+
+              <a
                 href="https://www.comrade.tramo.in/"
                 target="_blank"
                 rel="noopener noreferrer"
