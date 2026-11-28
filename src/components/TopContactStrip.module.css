@@ -90,6 +90,8 @@
   border-radius: 50%;
   position: relative;
   z-index: 2;
+  /* The supplied badge has transparent margins around its circular mark. */
+  transform: scale(1.22);
   animation: isoBadgeImageSize 7s ease both;
 }
 
@@ -142,7 +144,7 @@
     opacity: 0;
     width: 220px;
     height: 216px;
-    padding: 16px;
+    padding: 0;
     gap: 0;
     border-radius: 50%;
     right: calc(50vw - 110px);
@@ -187,7 +189,7 @@
     opacity: 1;
     width: 220px;
     height: 216px;
-    padding: 16px;
+    padding: 0;
     gap: 0;
     border-radius: 50%;
     right: calc(50vw - 110px);
@@ -200,7 +202,7 @@
     opacity: 1;
     width: 220px;
     height: 216px;
-    padding: 16px;
+    padding: 0;
     gap: 0;
     border-radius: 50%;
     right: calc(50vw - 110px);
@@ -258,8 +260,8 @@
 }
 
 @keyframes isoBadgeImageSize {
-  /* Let the parent zoom both the white disc and logo together. */
-  0%, 34% { width: 188px; height: 184px; }
+  /* Scale the art inside its transparent edge to align with the white backing. */
+  0%, 34% { width: 220px; height: 216px; }
   78%, 100% { width: 94px; height: 92px; }
 }
 
