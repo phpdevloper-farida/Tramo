@@ -1,6 +1,6 @@
 import React from 'react';
-import { createPortal } from 'react-dom';
 import { Headset } from 'lucide-react';
+import IsoCertificationIntro from './IsoCertificationIntro';
 import styles from './TopContactStrip.module.css';
 
 export default function TopContactStrip() {
@@ -29,20 +29,7 @@ export default function TopContactStrip() {
         </div>
       </div>
     </div>
-    {createPortal(
-      <>
-        <div className={styles.isoOverlay} aria-hidden="true" />
-        <div className={styles.isoFloatingBadge} aria-label="ISO certification mark">
-          <span className={styles.isoLandingBurst} aria-hidden="true" />
-          <img
-            src="/assets/logos/iso-mark.png"
-            alt="ISO certification mark"
-            className={styles.isoBadgeImage}
-          />
-        </div>
-      </>,
-      document.body
-    )}
+    <IsoCertificationIntro />
     </>
   );
 }
