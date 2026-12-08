@@ -178,13 +178,16 @@ export default function Footer({ theme = 'dark' }) {
 {/* Bottom Bar */}
 <div className={styles.bottomBar}>
   <div className={styles.bottomMeta}>
-    {/* TRAMO Attribution with Hover/Tap Card */}
+
+    {/* TRAMO Attribution with Hover / Tap Popup */}
     <div
-      className={`${styles.attributionContainer} ${isPopupOpen ? styles.popupActive : ''}`}
+      className={`${styles.attributionContainer} ${
+        isPopupOpen ? styles.popupActive : ''
+      }`}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       tabIndex={0}
-      aria-label="Designed, developed and maintained by TRAMO"
+      aria-label="Designed and developed by TRAMO"
     >
       <span className={styles.attributionLabel}>
         Designed & Developed by
@@ -197,46 +200,48 @@ export default function Footer({ theme = 'dark' }) {
         className={styles.attributionLogoLink}
         aria-label="TRAMO Technologies"
       >
-        <span className={styles.tramoLogo}>TRAMO</span>
+        <span className={styles.tramoLogo}>
+          TRAMO
+        </span>
       </a>
 
-      {/* Hover / Tap Popup Card */}
+      {/* TRAMO Hover / Tap Popup Card */}
       <div
-        className={`${styles.heptleyPopup} ${isDark ? styles.popupDark : ''}`}
+        className={`${styles.tramoPopup} ${
+          isDark ? styles.popupDark : ''
+        }`}
         role="tooltip"
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
         <div className={styles.popupInner}>
-          <span className={styles.tramoPopupLogo}>TRAMO</span>
+
+          {/* TRAMO Branding */}
+          <span className={styles.tramoPopupLogo}>
+            TRAMO
+          </span>
 
           <p className={styles.popupText}>
-            Powered by TRAMO — Building smart digital solutions
-            that simplify business operations and empower growth.
+            Proudly designed, developed and maintained by TRAMO.
+            Delivering reliable technology solutions and seamless
+            digital experiences.
           </p>
-
-          <a
-            href="https://www.tramo.in/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.popupButton}
-          >
-            <span>Explore TRAMO</span>
-            <span className={styles.popupArrow}>→</span>
-          </a>
 
           <div className={styles.popupDivider} />
 
           <div className={styles.popupFooterText}>
             TRAMO Technologies · India
           </div>
+
         </div>
 
         <div className={styles.popupPointer} />
       </div>
+
     </div>
   </div>
 </div>
+
 
 
       </div>
