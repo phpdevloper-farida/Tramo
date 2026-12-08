@@ -174,67 +174,70 @@ export default function Footer({ theme = 'dark' }) {
 
         </StaggerContainer>
 
-        {/* Bottom Bar */}
-        <div className={styles.bottomBar}>
-          <div className={styles.bottomMeta}>
-            {/* Heptley Attribution with Hover/Tap Card */}
-            <div
-              className={`${styles.attributionContainer} ${isPopupOpen ? styles.popupActive : ''}`}
-              onMouseEnter={handleMouseEnter}
-              onMouseLeave={handleMouseLeave}
-              tabIndex={0}
-              aria-label="Developed & built by Heptley"
-            >
-              <span className={styles.attributionLabel}>Developed and built by</span>
-              <a
-                href="https://heptley.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.attributionLogoLink}
-                aria-label="Heptley Webworks"
-              >
-                <img
-                  src={isDark ? "/heptley-wordmark-reversed-500w.png" : "/heptley-wordmark-primary-500w.png"}
-                  alt="heptley."
-                  className={styles.heptleyLogo}
-                />
-              </a>
 
-              {/* Hover / Tap Popup Card */}
-              <div
-                className={`${styles.heptleyPopup} ${isDark ? styles.popupDark : ''}`}
-                role="tooltip"
-                onMouseEnter={handleMouseEnter}
-                onMouseLeave={handleMouseLeave}
-              >
-                <div className={styles.popupInner}>
-                  <img
-                    src={isDark ? "/heptley-wordmark-reversed-500w.png" : "/heptley-wordmark-primary-500w.png"}
-                    alt="heptley."
-                    className={styles.popupLogo}
-                  />
-                  <p className={styles.popupText}>
-                    We build fast, honest websites for local businesses — and keep them running.
-                  </p>
-                  <a
-                    href="https://heptley.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.popupButton}
-                  >
-                    <span>Get your website</span>
-                    <span className={styles.popupArrow}>→</span>
-                  </a>
-                  <div className={styles.popupDivider} />
-                  <div className={styles.popupFooterText}>
-                    Heptley Webworks · New Delhi
-                  </div>
-                </div>
-                <div className={styles.popupPointer} />
-              </div>
-            </div>
+{/* Bottom Bar */}
+<div className={styles.bottomBar}>
+  <div className={styles.bottomMeta}>
+    {/* TRAMO Attribution with Hover/Tap Card */}
+    <div
+      className={`${styles.attributionContainer} ${isPopupOpen ? styles.popupActive : ''}`}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      tabIndex={0}
+      aria-label="Designed, developed and maintained by TRAMO"
+    >
+      <span className={styles.attributionLabel}>
+        Designed & Developed by
+      </span>
+
+      <a
+        href="https://www.tramo.in/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className={styles.attributionLogoLink}
+        aria-label="TRAMO Technologies"
+      >
+        <span className={styles.tramoLogo}>TRAMO</span>
+      </a>
+
+      {/* Hover / Tap Popup Card */}
+      <div
+        className={`${styles.heptleyPopup} ${isDark ? styles.popupDark : ''}`}
+        role="tooltip"
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+      >
+        <div className={styles.popupInner}>
+          <span className={styles.tramoPopupLogo}>TRAMO</span>
+
+          <p className={styles.popupText}>
+            Powered by TRAMO — Building smart digital solutions
+            that simplify business operations and empower growth.
+          </p>
+
+          <a
+            href="https://www.tramo.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.popupButton}
+          >
+            <span>Explore TRAMO</span>
+            <span className={styles.popupArrow}>→</span>
+          </a>
+
+          <div className={styles.popupDivider} />
+
+          <div className={styles.popupFooterText}>
+            TRAMO Technologies · India
           </div>
         </div>
+
+        <div className={styles.popupPointer} />
+      </div>
+    </div>
+  </div>
+</div>
+
 
       </div>
     </footer>
